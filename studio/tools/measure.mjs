@@ -18,9 +18,10 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const BIN = 'E:\\ai剪辑\\ADu Director\\resources\\resources\\motion-toolchain\\win32-x64\\ffmpeg\\bin';
-const FFMPEG = process.env.FFMPEG ?? join(BIN, 'ffmpeg.exe');
-const FFPROBE = process.env.FFPROBE ?? join(BIN, 'ffprobe.exe');
+// 二进制路径不要写死：以前写死了带中文的安装路径，spawn 会报 Illegal byte sequence
+import { FFMPEG as DEFAULT_FFMPEG, FFPROBE as DEFAULT_FFPROBE } from '../lib/paths.mjs';
+const FFMPEG = process.env.FFMPEG ?? DEFAULT_FFMPEG;
+const FFPROBE = process.env.FFPROBE ?? DEFAULT_FFPROBE;
 
 /* ── 进程 ─────────────────────────────── */
 function run(cmd, args, { collect = true } = {}) {

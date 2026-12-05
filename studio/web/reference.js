@@ -156,6 +156,23 @@ function escapeHtml(s) {
 $('#refAnalyze').addEventListener('click', analyze);
 $('#refTimeline').addEventListener('click', toTimeline);
 $('#refTimeline2')?.addEventListener('click', toTimeline);
+
+// 直接把视频拖进参考片页：填路径 + 自动分析（Electron 下 File.path 可用）
+const refView = document.querySelector('#view-reference');
+if (refView) {
+  refView.addEventListener('dragover', (e) => { e.preventDefault(); refView.classList.add('drop-hot'); });
+  refView.addEventListener('dragleave', () => refView.classList.remove('drop-hot'));
+  refView.addEventListener('drop', (e) => {
+    e.preventDefault();
+    refView.classList.remove('drop-hot');
+    const f = e.dataTransfer?.files?.[0];
+    const p = f?.path ?? '';
+    if (!p) { $('#refBrief').textContent = '读不到文件路径，请手动粘贴完整路径。'; return; }
+    $('#refPath').value = p;
+    $('#refPath').dispatchEvent(new Event('input'));
+    analyze();
+  });
+}
 $('#refRegion').addEventListener('click', region);
 $('#refToChat').addEventListener('click', toChat);
 $('#refScaffold').addEventListener('click', scaffold);
