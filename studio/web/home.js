@@ -25,6 +25,29 @@ function hsPage(name) {
   if (name === 'home') hsLoadRecent();
 }
 
+// ── 左侧导航栏：收起成只留图标，展开还原 ────────────
+function applyRailFold(off) {
+  $('#homeShell').classList.toggle('rail-off', off);
+  const btn = $('#hsRailFold');
+  if (btn) {
+    btn.textContent = off ? '»' : '«';
+    btn.title = off ? '展开侧边栏' : '收起侧边栏';
+  }
+  // 收起后按钮只剩图标，把文字挂到 title 上方便悬停辨认
+  for (const b of document.querySelectorAll('.hs-nav-btn')) {
+    const label = b.querySelector('span')?.textContent ?? '';
+    if (off && label) b.title = label;
+    else b.removeAttribute('title');
+  }
+}
+
+$('#hsRailFold')?.addEventListener('click', () => {
+  const off = !$('#homeShell').classList.contains('rail-off');
+  localStorage.setItem('aijian.rail-off', off ? '1' : '');
+  applyRailFold(off);
+});
+applyRailFold(localStorage.getItem('aijian.rail-off') === '1');
+
 async function hsApi(url, options) {
   const r = await fetch(url, options);
   const data = await r.json().catch(() => ({}));

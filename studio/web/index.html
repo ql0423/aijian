@@ -12,6 +12,7 @@
 
 <div id="homeShell">
   <aside class="hs-rail">
+    <button class="hs-fold-btn" id="hsRailFold" type="button" title="收起侧边栏">«</button>
     <img class="hs-logo" src="/icon.png" alt="ai剪" />
     <nav class="hs-nav">
       <button class="hs-nav-btn active" data-page="home"><i>⌂</i><span>首页</span></button>
@@ -237,7 +238,10 @@
 
 <main id="view-reference" hidden>
   <aside class="panel">
-    <div class="panel-head"><h2>参考片</h2></div>
+    <div class="panel-head">
+      <h2>参考片</h2>
+      <button class="hs-fold-btn" id="refSideFold" type="button" title="收起侧栏">«</button>
+    </div>
     <div class="panel-body">
       <p class="hint">把视频拖进这个页面（或拖进首页），会自动读出画布/帧率/切点；也可以点下面选文件，或者直接粘完整路径。</p>
       <input id="refPath" type="text" placeholder="D:\...\reference.mp4" style="width:100%;margin:10px 0" />
@@ -288,7 +292,8 @@
   <aside class="panel tl-side">
     <div class="panel-head">
       <h2>工程</h2>
-      </div>
+      <button class="hs-fold-btn" id="tlSideFold" type="button" title="收起侧栏">«</button>
+    </div>
     <div class="panel-body">
       <div class="asset-tabs" id="assetTabs">
         <button data-tab="media" class="on">素材</button>
@@ -400,6 +405,7 @@
       <button class="on" data-assist="chat">AI 助手</button>
       <button data-assist="insp">属性</button>
       <button data-assist="tpl">模板</button>
+      <button class="hs-fold-btn" id="tlAssistFold" type="button" title="收起侧栏">»</button>
     </div>
     <div id="tlChatHost"></div>
     <div id="tlInspHost" hidden></div>

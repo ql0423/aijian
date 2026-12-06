@@ -230,3 +230,19 @@ $('#refRegion').addEventListener('click', region);
 $('#refToChat').addEventListener('click', toChat);
 $('#refScaffold').addEventListener('click', scaffold);
 $('#refPath').addEventListener('keydown', (e) => { if (e.key === 'Enter') analyze(); });
+
+// ── 参考片页左栏收起/展开，状态记进 localStorage ────
+const refFoldBtn = document.querySelector('#refSideFold');
+if (refFoldBtn && refView) {
+  const applyRefFold = (off) => {
+    refView.classList.toggle('ref-side-off', off);
+    refFoldBtn.textContent = off ? '»' : '«';
+    refFoldBtn.title = off ? '展开侧栏' : '收起侧栏';
+  };
+  refFoldBtn.addEventListener('click', () => {
+    const off = !refView.classList.contains('ref-side-off');
+    localStorage.setItem('aijian.ref-side-off', off ? '1' : '');
+    applyRefFold(off);
+  });
+  applyRefFold(localStorage.getItem('aijian.ref-side-off') === '1');
+}

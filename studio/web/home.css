@@ -237,3 +237,49 @@ body.tools-on #tlMore { color: #9d8fff; border-color: #4a3f7d; }
 .tl-project-del:hover { color: #ff7b7b; border-color: #5a2b2b; background: #24161a; }
 /* 字幕台里的行不该被按钮遮住 */
 .tl-project b, .tl-project span { padding-right: 22px; }
+
+/* ── 侧栏收起/展开 ─────────────────────────────── */
+/* 统一的小箭头按钮：面板头里靠右，展开时收起、收起时展开
+   （类名用 hs-fold-btn：.hs-fold 已被助手设置页的 <details> 折叠卡占用） */
+.hs-fold-btn {
+  flex: 0 0 auto; margin: 0; width: 24px; height: 24px; padding: 0;
+  border: 1px solid #2a2a3c; border-radius: 7px;
+  background: transparent; color: #9a9aae;
+  font-size: 13px; line-height: 1; cursor: pointer;
+  transition: color .12s, border-color .12s, background .12s;
+}
+.hs-fold-btn:hover { color: #fff; border-color: #4a3f7d; background: #1c1b2b; }
+
+/* 首页左导航栏：收起成只留图标的窄条 */
+.hs-rail { position: relative; transition: width .16s ease, flex-basis .16s ease; }
+#hsRailFold { position: absolute; top: 12px; right: 12px; z-index: 2; }
+#homeShell.rail-off .hs-rail { width: 60px; flex-basis: 60px; padding: 46px 8px 12px; }
+#homeShell.rail-off #hsRailFold { right: 50%; transform: translateX(50%); }
+#homeShell.rail-off .hs-logo { width: 36px; height: 36px; margin: 0 auto 14px; }
+#homeShell.rail-off .hs-nav-btn { justify-content: center; gap: 0; padding: 12px 0; }
+#homeShell.rail-off .hs-nav-btn span { display: none; }
+#homeShell.rail-off .hs-rail-foot { display: none; }
+
+/* 剪辑页：左工程栏 / 右助手栏收起成细条 */
+#view-timeline { transition: grid-template-columns .16s ease; }
+#view-timeline.side-off { grid-template-columns: 40px minmax(0, 1fr) 400px; }
+#view-timeline.assist-off { grid-template-columns: 300px minmax(0, 1fr) 40px; }
+#view-timeline.side-off.assist-off { grid-template-columns: 40px minmax(0, 1fr) 40px; }
+#view-timeline.side-off .tl-side .panel-head { justify-content: center; padding: 10px 0; }
+#view-timeline.side-off .tl-side .panel-head h2,
+#view-timeline.side-off .tl-side .panel-body { display: none; }
+/* 页签行里既有 .tl-assist-tabs button 特异性更高，这里把按钮观感拉回和别处一致 */
+.tl-assist-tabs .hs-fold-btn { flex: 0 0 26px; margin-left: auto; border: 1px solid #2a2a3c; padding: 0; font-size: 13px; line-height: 1; }
+#view-timeline.assist-off .tl-assist-tabs { padding: 8px 4px; }
+#view-timeline.assist-off .tl-assist-tabs .hs-fold-btn { flex: 1 0 auto; margin-left: 0; }
+#view-timeline.assist-off .tl-assist-tabs button[data-assist],
+#view-timeline.assist-off #tlChatHost,
+#view-timeline.assist-off #tlInspHost,
+#view-timeline.assist-off #tlTplHost { display: none !important; }
+
+/* 参考片页左栏同样可收 */
+#view-reference { transition: grid-template-columns .16s ease; }
+#view-reference.ref-side-off { grid-template-columns: 40px minmax(0, 1fr); }
+#view-reference.ref-side-off .panel .panel-head { justify-content: center; padding: 10px 0; }
+#view-reference.ref-side-off .panel .panel-head h2,
+#view-reference.ref-side-off .panel .panel-body { display: none; }

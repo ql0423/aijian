@@ -3439,7 +3439,7 @@ function layoutEditor() {
   const tplHost = document.querySelector('#tlTplHost');
   if (tpl && tplHost && tpl.parentElement !== tplHost) tplHost.append(tpl);
 
-  const tabs = document.querySelectorAll('.tl-assist-tabs button');
+  const tabs = document.querySelectorAll('.tl-assist-tabs button[data-assist]');
   const hosts = {
     chat: document.querySelector('#tlChatHost'),
     insp: document.querySelector('#tlInspHost'),
@@ -3454,6 +3454,27 @@ function layoutEditor() {
   showAssist('chat');
 }
 layoutEditor();
+
+// ── 侧栏收起/展开：左工程栏、右助手栏，状态记进 localStorage ──
+function bindSideFold(btnId, cls, key, side) {
+  const btn = document.getElementById(btnId);
+  const view = document.querySelector('#view-timeline');
+  if (!btn || !view) return;
+  const apply = (off) => {
+    view.classList.toggle(cls, off);
+    // 左栏收起时箭头朝右（点它展开），右栏相反
+    btn.textContent = off ? (side === 'l' ? '»' : '«') : (side === 'l' ? '«' : '»');
+    btn.title = off ? '展开侧栏' : '收起侧栏';
+  };
+  btn.addEventListener('click', () => {
+    const off = !view.classList.contains(cls);
+    localStorage.setItem(key, off ? '1' : '');
+    apply(off);
+  });
+  apply(localStorage.getItem(key) === '1');
+}
+bindSideFold('tlSideFold', 'side-off', 'aijian.tl-side-off', 'l');
+bindSideFold('tlAssistFold', 'assist-off', 'aijian.tl-assist-off', 'r');
 
 // ── 内置素材库（OpenFilm 精选）──────────────────────
 const LIB_LABELS = { all: '全部', music: '音乐', sfx: '音效', sticker: '贴纸', lut: '滤镜' };
