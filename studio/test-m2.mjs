@@ -1,7 +1,7 @@
 // M2 端到端自检（异步版）：打开 → 素材 → 参数 → 逐步轮询
 import { readFileSync } from 'node:fs';
 
-const BASE = 'http://127.0.0.1:7717';
+const BASE = process.env.AIJIAN_TEST_BASE ?? 'http://127.0.0.1:7717';
 const PKG = process.argv[2];
 const STEPS = (process.argv[3] ?? 'new,setup,plan').split(',').filter(Boolean);
 const PHOTO = process.argv[4] ?? 'E:\\ai剪辑\\ADu Director\\resources\\home-v2\\covers\\615.jpg';

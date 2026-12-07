@@ -6,7 +6,7 @@ const NODE = process.execPath;
 const W = 'E:\\ai剪辑\\studio\\.work';
 const SRC = `${W}\\it-clip.mp4`;
 const FFMPEG = 'E:\\ai剪辑\\ADu Director\\resources\\resources\\motion-toolchain\\win32-x64\\ffmpeg\\bin\\ffmpeg.exe';
-const BASE = 'http://127.0.0.1:7717';
+const BASE = process.env.AIJIAN_TEST_BASE ?? 'http://127.0.0.1:7717';
 
 mkdirSync(W, { recursive: true });
 if (!existsSync(SRC)) {

@@ -72,7 +72,7 @@ console.log('=== 真出片：多边形真的抠出来了 ===');
 
 console.log('=== 上传接口 ===');
 {
-  const base = 'http://127.0.0.1:7717';
+  const base = process.env.AIJIAN_TEST_BASE ?? 'http://127.0.0.1:7717';
   let up = false;
   try { await fetch(base + '/api/state'); up = true; } catch { /* 没服务 */ }
   if (!up) {

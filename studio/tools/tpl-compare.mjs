@@ -1,5 +1,5 @@
 // 对比两个 .motion 模板的参数面：素材槽、文字槽、时长
-const base = 'http://127.0.0.1:7717';
+const base = process.env.AIJIAN_BASE ?? 'http://127.0.0.1:7717';
 const files = [
   'E:\\_Downloads\\MotionGit-明暗快切 · 产品宣传--motiongit-promo-velocity-v2.6.6-alpha.4.motion',
   'E:\\_Downloads\\MotionGit-多屏拼贴 · 品牌宣传--motiongit-promo-main-v2.6.6-alpha.2.motion',

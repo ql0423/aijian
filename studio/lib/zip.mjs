@@ -1,6 +1,6 @@
 // 最小 ZIP 读取：够用来从 .motion 里挑出几个文件，不引第三方依赖。
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { inflateRawSync } from 'node:zlib';
 
 const EOCD_SIG = 0x06054b50;
@@ -41,6 +41,7 @@ export function extractEntries(zipPath, wanted, destDir) {
   let offset = buf.readUInt32LE(eocd + 16);
   const want = new Set(wanted);
   const written = [];
+  const destAbs = resolve(destDir);
 
   for (let i = 0; i < count; i += 1) {
     if (buf.readUInt32LE(offset) !== CEN_SIG) break;
@@ -63,7 +64,9 @@ export function extractEntries(zipPath, wanted, destDir) {
     const raw = buf.subarray(dataStart, dataStart + compSize);
     const data = method === 0 ? Buffer.from(raw) : inflateRawSync(raw);
 
-    const target = join(destDir, name);
+    const target = resolve(destDir, name);
+    // 防路径穿越：恶意包里的 ../ 或换盘符条目不允许写到解包目录之外
+    if (target !== destAbs && !target.startsWith(destAbs + sep)) continue;
     mkdirSync(dirname(target), { recursive: true });
     writeFileSync(target, data);
     written.push(name);

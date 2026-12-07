@@ -1,5 +1,5 @@
 // 续跑：不改参数、不重开包，只按 id 跑步骤
-const BASE = 'http://127.0.0.1:7717';
+const BASE = process.env.AIJIAN_TEST_BASE ?? 'http://127.0.0.1:7717';
 const ID = process.argv[2];
 const STEPS = (process.argv[3] ?? '').split(',').filter(Boolean);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

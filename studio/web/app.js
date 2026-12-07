@@ -131,7 +131,8 @@ function addMessage(role, text, traces = []) {
 }
 
 function providerLabel() {
-  const p = state.providers.find((x) => x.id === el.provider.value);
+  // #provider 元素在页面上并不存在，这里要读的是 boot() 存下的 state.providerId
+  const p = state.providers.find((x) => x.id === state.providerId);
   return p ? p.label : '助手';
 }
 
@@ -153,7 +154,7 @@ async function send() {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        providerId: el.provider.value,
+        providerId: state.providerId,
         messages: state.history,
       }),
     });

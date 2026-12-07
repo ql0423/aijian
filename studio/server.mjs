@@ -738,23 +738,31 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === 'POST' && pathname === '/api/settings') {
-      const body = await readBody(req);
+      const body = (await readBody(req)) ?? {};
       const current = loadSettings();
-      const patch = { ...body };
-      if (body.providerPatches && typeof body.providerPatches === 'object') {
-        delete patch.providerPatches;
+      // 只收白名单字段，防任意键写进设置文件
+      const patch = {};
+      if (body.defaultProvider !== undefined) {
+        if (typeof body.defaultProvider !== 'string' || !body.defaultProvider.trim()) return sendJson(res, 400, { error: 'defaultProvider 必须是非空字符串' });
+        patch.defaultProvider = body.defaultProvider.trim();
+      }
+      if (body.providers !== undefined) {
+        // providers 必须是带 id 的对象数组：null、"junk"、[null] 这类写盘后 describeProviders 的 .map 会把 /api/state 打成 500
+        if (!Array.isArray(body.providers) || body.providers.some((p) => !p || typeof p !== 'object' || !p.id)) return sendJson(res, 400, { error: 'providers 必须是带 id 的对象数组' });
+        patch.providers = body.providers;
+      }
+      if (body.providerPatches !== undefined) {
+        if (!body.providerPatches || typeof body.providerPatches !== 'object' || Array.isArray(body.providerPatches)) return sendJson(res, 400, { error: 'providerPatches 必须是普通对象' });
         const known = new Set(current.providers.map((p) => p.id));
       // 新增供应商时 patch.providers 还是 undefined，先铺平再 push
       if (!Array.isArray(patch.providers)) patch.providers = [...current.providers];
         patch.providers = current.providers.map((p) => {
           const incoming = body.providerPatches[p.id];
-          return incoming ? { ...p, ...incoming } : p;
+          return incoming && typeof incoming === 'object' ? { ...p, ...incoming } : p;
         });
-        // 新增供应商：不在原列表里的追加
+        // 新增供应商：不在原列表里的追加；空 id 的跳过，否则写盘兜底会把整个列表重置掉
         for (const [id, incoming] of Object.entries(body.providerPatches)) {
-          if (!known.has(id) && incoming && typeof incoming === 'object') {
-            patch.providers.push({ ...incoming, id });
-          }
+          if (!known.has(id) && id && incoming && typeof incoming === 'object') patch.providers.push({ ...incoming, id });
         }
       }
       saveSettings(patch);
@@ -889,12 +897,16 @@ const server = createServer(async (req, res) => {
     }
 
     if (req.method === 'POST' && pathname === '/api/template/upload') {
-      const name = (url.searchParams.get('name') ?? 'template.motion').replace(/[^\w.-]/g, '_');
+      // 文件名保留中文等合法字符，只替换文件系统禁止的字符（原 /[^\w.-]/ 会把中文整串吞成下划线）
+      const name = (url.searchParams.get('name') ?? 'template.motion').replace(/[\\/:*?"<>|]/g, '_').trim();
       const buf = await readRaw(req);
       if (!buf.length) return sendJson(res, 400, { error: '空文件' });
+      if (!name || name === '.' || name === '..') return sendJson(res, 400, { error: '文件名无效' });
       const dir = P.TEMPLATES_DIR;
       mkdirSync(dir, { recursive: true });
-      const file = join(dir, `${Date.now().toString(36)}-${name}`);
+      // 重名才加时间戳前缀：不顶掉已有文件；同名重复上传会多一份带时间戳的副本
+      let file = join(dir, name);
+      if (existsSync(file)) file = join(dir, `${Date.now().toString(36)}-${name}`);
       writeFileSync(file, buf);
       return sendJson(res, 200, { ok: true, path: file });
     }

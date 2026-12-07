@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, rmSync } from 'node:fs';
 const W = 'E:\\ai剪辑\\studio\\.work\\undo';
 const SRC = `${W}\\undo-src.mp4`;
 const FFMPEG = 'E:\\ai剪辑\\ADu Director\\resources\\resources\\motion-toolchain\\win32-x64\\ffmpeg\\bin\\ffmpeg.exe';
-const BASE = 'http://127.0.0.1:7717';
+const BASE = process.env.AIJIAN_TEST_BASE ?? 'http://127.0.0.1:7717';
 
 mkdirSync(W, { recursive: true });
 if (!existsSync(SRC)) spawnSync(FFMPEG, ['-y', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=640x360:d=6:r=30', '-c:v', 'libx264', '-pix_fmt', 'yuv420p', SRC]);

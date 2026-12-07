@@ -56,7 +56,7 @@ console.log('=== 上传入库 ===');
 
 console.log('=== 接口 ===');
 {
-  const base = 'http://127.0.0.1:7717';
+  const base = process.env.AIJIAN_TEST_BASE ?? 'http://127.0.0.1:7717';
   let up = false;
   try { await fetch(base + '/api/state'); up = true; } catch { /* 服务没跑 */ }
   if (!up) {

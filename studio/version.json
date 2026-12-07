@@ -1,6 +1,6 @@
 {
-  "version": "1.0.6",
+  "version": "1.0.7",
   "updateUrl": "https://api.github.com/repos/ql0423/aijian/releases/latest",
   "downloadUrl": "https://github.com/ql0423/aijian/releases/latest",
-  "notes": "参考片剪同款修好了：视频直接拖进来就分析，路径带引号也不挂；助手三种接法逐个实测，API 直连支持 Anthropic 协议并加了「测试连接」。"
+  "notes": "本版是测试侧修复：预览进程占用 .work 目录时不再把整套测试判失败。"
 }

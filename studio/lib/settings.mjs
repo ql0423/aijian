@@ -33,6 +33,10 @@ export function loadSettings() {
 export function saveSettings(patch = {}) {
   const current = loadSettings();
   const next = { ...current, ...patch };
+  // 写盘兜底：providers 必须是带 id 的对象数组，否则读回来 describeProviders 的 .map 会把 /api/state 打成 500
+  if (!Array.isArray(next.providers) || next.providers.some((p) => !p || typeof p !== 'object' || !p.id)) {
+    next.providers = structuredClone(DEFAULTS.providers);
+  }
   writeFileSync(SETTINGS_PATH, JSON.stringify(next, null, 2), 'utf8');
   return next;
 }

@@ -4,7 +4,7 @@ import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-const BASE = 'http://127.0.0.1:7717';
+const BASE = process.env.AIJIAN_TEST_BASE ?? 'http://127.0.0.1:7717';
 try { await fetch(BASE + '/api/state'); } catch { console.log('跳过：服务没在跑'); process.exit(0); }
 
 // 自己造一个工程，测试不依赖本机已有项目

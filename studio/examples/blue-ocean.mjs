@@ -1,5 +1,5 @@
 // 生成《大海为什么是蓝色的》讲解参数并交给模板会话
-const BASE = 'http://127.0.0.1:7717';
+const BASE = process.env.AIJIAN_BASE ?? 'http://127.0.0.1:7717';
 const ID = process.argv[2];
 
 const SEGMENTS = [
