@@ -1,6 +1,6 @@
 {
-  "version": "1.0.7",
+  "version": "1.0.8",
   "updateUrl": "https://api.github.com/repos/ql0423/aijian/releases/latest",
   "downloadUrl": "https://github.com/ql0423/aijian/releases/latest",
-  "notes": "预览能听见声音了；预览画面里可以直接点选、拖动字幕和片段；安装包图标归位。"
+  "notes": "时间线顺手了；迷你条波形/duck 开关；危险操作确认与工程体检；多版本导出实时推送；助手改名视频助手。"
 }

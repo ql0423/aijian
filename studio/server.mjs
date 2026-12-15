@@ -72,7 +72,8 @@ const MIME = {
 
 function readVersionFile() {
   try {
-    const raw = JSON.parse(readFileSync(join('E:\\\\ai剪辑\\\\studio', 'version.json'), 'utf8'));
+    // 跟着自己的 studio 目录走：打包后是 resources/studio/version.json，不再是开发盘路径
+    const raw = JSON.parse(readFileSync(join(P.STUDIO_DIR, 'version.json'), 'utf8'));
     return { version: String(raw.version ?? '1.0.0'), updateUrl: raw.updateUrl ?? '', downloadUrl: raw.downloadUrl ?? '', notes: raw.notes ?? '' };
   } catch {
     return { version: '1.0.0', updateUrl: '', downloadUrl: '', notes: '' };

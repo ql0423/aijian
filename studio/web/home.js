@@ -12,6 +12,10 @@ function hsShowView(view) {
     const el = document.querySelector(`#view-${id}`);
     if (el) el.hidden = id !== view;
   }
+  if (view !== 'home') {
+    // 离开首页时把没关的弹窗收掉，否则 hidden 的 <dialog> 仍然占着模态层，整个界面点不动
+    document.querySelectorAll('#homeShell dialog[open]').forEach((d) => d.close());
+  }
   $('#homeShell').hidden = view !== 'home';
   document.body.classList.toggle('on-home', view === 'home');
   if (view !== 'home') document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.dataset.view === view));
@@ -390,7 +394,9 @@ async function hsCheckUpdate(auto = false) {
       body.textContent = `当前版本 ${r.current}，最新版本 ${r.latest}。${r.notes ? '\n' + r.notes : ''}`;
       link.href = r.downloadUrl || 'https://motiongit.com';
       link.hidden = false;
-      if (!dialog.open) dialog.showModal();
+      // 首页被隐藏时不要弹（看不见的模态框会把所有点击吞掉）
+      const shell = $('#homeShell');
+      if (!dialog.open && shell && !shell.hidden) dialog.showModal();
     } else if (!auto) {
       title.textContent = '已是最新版';
       body.textContent = `当前版本 ${r.current}，已经是最新版本。${r.note ? '\n' + r.note : ''}`;
